@@ -1,0 +1,24 @@
+{
+  "name": "@flowboard/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=. index.js",
+    "start": "node index.js",
+    "test": "node --test",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^9.14.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.0.0",
+    "vite": "^6.0.7"
+  }
+}

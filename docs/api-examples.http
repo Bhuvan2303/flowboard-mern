@@ -1,0 +1,31 @@
+### API liveness
+GET http://localhost:3000/api/health
+
+### List, filter, search and sort
+GET http://localhost:3000/api/tasks?status=in-progress&priority=high&sortBy=dueDate&order=asc
+
+### Create a task
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Review onboarding",
+  "description": "Check the first-run experience",
+  "priority": "high",
+  "assignee": "Maya",
+  "dueDate": "2030-06-15"
+}
+
+### Replace fields on an existing task (use its returned MongoDB ID)
+PATCH http://localhost:3000/api/tasks/REPLACE_WITH_TASK_ID
+Content-Type: application/json
+
+{
+  "status": "in-progress"
+}
+
+### Board summary
+GET http://localhost:3000/api/stats
+
+### Delete an existing task (use its returned MongoDB ID)
+DELETE http://localhost:3000/api/tasks/REPLACE_WITH_TASK_ID

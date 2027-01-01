@@ -107,7 +107,13 @@ The screenshot above is captured from the running application. For a narrow-scre
 
 ## AI development tool — Code0
 
-The assessment specifically requires use of the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) and 3–5 real activities with independent verification. Code0 was **not available in the implementation environment** (it had no VS Code installation or extension host), so this repository does not claim that the extension was used. The activity log in [`docs/code0-activity-log.md`](docs/code0-activity-log.md) is explicitly pending—not fabricated evidence. Before submitting, open the project in VS Code with Code0 enabled, perform and independently verify real development activities, then complete that log and the summary here. Suggested tasks are listed in the log.
+An AI-assisted development session used [CodeZero in VS Code](https://marketplace.visualstudio.com/items?itemName=frigga.code0) with the OpenRouter free provider for three read-only reviews.
+
+- Traced task creation through request validation, Mongoose and error handling. The route, schema and middleware were checked against the explanation.
+- Reviewed date validation. The empty-string case was checked and an HTTP regression assertion was added. The MongoDB integration suite passed.
+- Traced board drag-and-drop through the PATCH request and error toast. Source inspection confirmed that a drop updates immediately and failures display a temporary message.
+
+The [Code0 activity log](docs/code0-activity-log.md) contains the prompts, checks and outcomes.
 
 ## Known limitations
 

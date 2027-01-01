@@ -78,6 +78,10 @@ test("rejects malformed IDs, unsupported fields, bad enums, and malformed JSON",
   const impossibleDate = await http.post("/api/tasks").send({ title: "Bad date", dueDate: "2035-02-31" });
   assert.equal(impossibleDate.status, 400);
 
+  const emptyDate = await http.post("/api/tasks").send({ title: "Empty date", dueDate: "" });
+  assert.equal(emptyDate.status, 400);
+  assert.equal(emptyDate.body.error.code, "VALIDATION_ERROR");
+
   const malformed = await http.post("/api/tasks").set("Content-Type", "application/json").send("{oops");
   assert.equal(malformed.status, 400);
   assert.equal(malformed.body.error.code, "INVALID_JSON");
